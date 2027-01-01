@@ -1,30 +1,49 @@
-
 class Solution {
     public int maxVowels(String s, int k) {
-        int count = 0;
-        int max = 0;
 
+        int count = 0;
+
+        // Calculate vowels in first window
         for (int i = 0; i < k; i++) {
-            if ("aeiou".indexOf(s.charAt(i)) != -1) {
+
+            char ch = s.charAt(i);
+
+            if (ch == 'a' || ch == 'e' ||
+                ch == 'i' || ch == 'o' ||
+                ch == 'u') {
+
                 count++;
             }
         }
 
-        max = count;
+        int maxCount = count;
 
+        // Slide the window
         for (int i = k; i < s.length(); i++) {
 
-            if ("aeiou".indexOf(s.charAt(i - k)) != -1) {
+            // Add incoming character
+            char add = s.charAt(i);
+
+            if (add == 'a' || add == 'e' ||
+                add == 'i' || add == 'o' ||
+                add == 'u') {
+
+                count++;
+            }
+
+            // Remove outgoing character
+            char remove = s.charAt(i - k);
+
+            if (remove == 'a' || remove == 'e' ||
+                remove == 'i' || remove == 'o' ||
+                remove == 'u') {
+
                 count--;
             }
 
-            if ("aeiou".indexOf(s.charAt(i)) != -1) {
-                count++;
-            }
-
-            max = Math.max(max, count);
+            maxCount = Math.max(maxCount, count);
         }
 
-        return max;
+        return maxCount;
     }
 }
